@@ -43,13 +43,21 @@ function winner(user,comp){
 function playround(){
     let user,comp,conf;
    do{
-   user=toLowerCase(userchoice());
-    comp=toLowerCase(compchoice());
-   if((user!="rock" && user!="paper" && user!="scissor")){
+    do{
+   user=userchoice();
+   if(user==null){
+     conf=confirm("You entered an invalid choice. Do you want to try again?");
+   if(!conf){
+    alert("Game Over");
+    return "g" ;}
+   }}while(user==null);
+   user=user.toLowerCase();
+    comp=compchoice().toLowerCase();
+   if((user!="rock" && user!="paper" && user!="scissor")||user==null){
    conf=confirm("You entered an invalid choice. Do you want to try again?");
    if(!conf){
     alert("Game Over");
-    return;
+    return "g" ;
             }                  }
     }while((user!="rock" && user!="paper" && user!="scissor"));
     winner(user,comp);
@@ -57,9 +65,12 @@ function playround(){
 }
 function startgame(){
     let rounds = prompt("Enter number of rounds you want to play");
-
-    for(let i=0;i<rounds;i++){
-        playround();
+let retur;
+   for(let i=0;i<rounds;i++){
+      retur= playround();
+        if(retur=="g"){
+           return;
+        }
           
     }
    
