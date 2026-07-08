@@ -56,8 +56,23 @@ function playround(){
 // START GAME FUNCTION
 
 function startgame(){
-    let rounds = prompt("Enter number of rounds you want to play");
+    let rounds;
+    do{      rounds=parseInt(prompt("Enter the number of rounds you want to play:"));
+   
+    if(isNaN(rounds)||rounds<=0){ if(!confirm("Please enter a valid positive number or press cancel to exit.")){ alert("Game Over");  return;  }  }
+   
+}while(isNaN(rounds)||rounds<=0);
+  
+userscore=0;  compscore=0;
+
 let retur;
    for(let i=0;i<rounds;i++){   retur= playround();    if(retur=="g"){       return;    }  }
+  
+   if(userscore>compscore){   alert("You WIN the game!");  }
+  
+   else if(userscore==compscore){   alert("Its a TIE!");  }
+  
+   else {  alert("Computer WINS the game!"); }
+ 
    console.log("Final Score - You: " + userscore + ", Computer: " + compscore);
 }
